@@ -260,7 +260,7 @@ All team members are expected to understand the complete project and participate
 
 The project design was created with Figma and responsive web implementation principles.
 
-- Figma design link: `[Add the public or shared Figma link here]`
+- Figma design link: `[https://www.figma.com/design/0NqWL9pdS8usYXV1IrnwEc/Untitled?node-id=0-1&t=artItB6Z4cJMqs2q-1]`
 - Exported design reference: `design/Dino Time Machine (2).svg`
 
 The exported SVG should be used as the local visual reference for the submitted project. Personal or restricted Figma links should only be added if the team approves them for academic submission.
