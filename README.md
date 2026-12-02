@@ -248,9 +248,6 @@ Quiz rules include:
 The virtual ticket is generated as an SVG file. It can be downloaded by the user and is clearly identified as an educational virtual reward that is not valid for physical admission.
 
 ## 9. Team Members and Individual Contributions
-
-Names and student IDs should be verified and replaced by the team before final submission.
-
 | Student Name | Student ID | Role | Individual Contributions |
 |---|---|---|---|
 | Asselya Seidillayeva | 240116077 | Frontend Structure and Dino AI Developer | Developed the HTML structure, Dinosaur Explorer filters, Dino AI client integration, backend setup, project configuration, and README documentation. |
