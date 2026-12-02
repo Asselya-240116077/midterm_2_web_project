@@ -1,12 +1,10 @@
-
 /*
-Student Names: [Full names]
-Student IDs: [Student IDs]
-Course: PED 379 — Web Programming
-Section: [Section number]
+Student Names: Asselya Seidillayeva, Arsen Abdykhamed, Nuraiym Nurgali
+Student IDs: 240116077, 240116019, 240116064
+Course: PED 379 - Web Programming
+Section: 04-p
 Assignment: Midterm 2 Project
 */
-
 const questions = [
     {
         question: "Which of these animals was NOT a dinosaur?",
