@@ -1,3 +1,10 @@
+/*
+Student Names: Asselya Seidillayeva, Arsen Abdykhamed, Nuraiym Nurgali
+Student IDs: 240116077, 240116019, 240116064
+Course: PED 379 - Web Programming
+Section: 04-p
+Assignment: Midterm 2 Project
+*/
 
 export const dinosaurs = [
     {
@@ -132,4 +139,4 @@ export const dinosaurs = [
         short: "A flying reptile — not a dinosaur.",
         description: "Pteranodon was a flying reptile that lived during the Late Cretaceous period. Although often associated with dinosaurs, it belonged to a separate group called pterosaurs."
     }
-];
+]; 
