@@ -1,8 +1,8 @@
 /*
-Student Names: [Full names]
-Student IDs: [Student IDs]
+Student Names: Asselya Seidillayeva, Arsen Abdykhamed, Nuraiym Nurgali
+Student IDs: 240116077, 240116019, 240116064
 Course: PED 379 - Web Programming
-Section: [Section]
+Section: 04-p
 Assignment: Midterm 2 Project
 */
 
