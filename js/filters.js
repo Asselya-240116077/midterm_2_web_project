@@ -1,3 +1,11 @@
+/*
+Student Names: [Full names]
+Student IDs: [Student IDs]
+Course: PED 379 - Web Programming
+Section: [Section]
+Assignment: Midterm 2 Project
+Project: Dino Time Machine
+*/
 
 import { dinosaurs } from "./dinosaurs.js";
 import { loadDinosaurInfo } from "./api.js";
@@ -5,7 +13,6 @@ import { loadDinosaurInfo } from "./api.js";
 export function initExplorer() {
 
     const grid = document.getElementById("dinosaur-grid");
-    const search = document.getElementById("dino-search");
     const emptyState = document.getElementById("empty-state");
     const note = document.getElementById("explorer-note");
 
@@ -16,8 +23,6 @@ export function initExplorer() {
 
     let selectedPeriod = "all";
     let selectedDiet = "all";
-    let searchQuery = "";
-
 
     // RENDER DINOSAUR CARDS
 
@@ -82,16 +87,11 @@ export function initExplorer() {
 
     }
 
-
     // COMBINED FILTERS
 
     function applyFilters() {
 
         const filtered = dinosaurs.filter(dino => {
-
-            const matchesName = dino.name
-                .toLowerCase()
-                .includes(searchQuery);
 
             const matchesPeriod =
                 selectedPeriod === "all" ||
@@ -101,29 +101,13 @@ export function initExplorer() {
                 selectedDiet === "all" ||
                 dino.diet === selectedDiet;
 
-            return matchesName &&
-                   matchesPeriod &&
-                   matchesDiet;
+            return matchesPeriod && matchesDiet;
 
         });
 
         renderDinosaurs(filtered);
 
     }
-
-
-    // SEARCH
-
-    search.addEventListener("input", event => {
-
-        searchQuery = event.target.value
-            .trim()
-            .toLowerCase();
-
-        applyFilters();
-
-    });
-
 
     // ACTIVE FILTER BUTTON
 
@@ -144,7 +128,6 @@ export function initExplorer() {
 
     }
 
-
     // PERIOD FILTER
 
     periodButtons.forEach(button => {
@@ -160,7 +143,6 @@ export function initExplorer() {
         });
 
     });
-
 
     // DIET FILTER
 
@@ -178,7 +160,6 @@ export function initExplorer() {
 
     });
 
-
     // RESET FILTERS
 
     document
@@ -187,9 +168,6 @@ export function initExplorer() {
 
             selectedPeriod = "all";
             selectedDiet = "all";
-            searchQuery = "";
-
-            search.value = "";
 
             updateActive(periodButtons, periodButtons[0]);
             updateActive(dietButtons, dietButtons[0]);
@@ -197,7 +175,6 @@ export function initExplorer() {
             applyFilters();
 
         });
-
 
     // OPEN DINOSAUR DETAILS
 
@@ -245,7 +222,6 @@ export function initExplorer() {
 
     }
 
-
     // EVENT DELEGATION
 
     grid.addEventListener("click", event => {
@@ -259,7 +235,6 @@ export function initExplorer() {
         }
 
     });
-
 
     // CLOSE MODAL
 
@@ -280,7 +255,6 @@ export function initExplorer() {
         }
 
     });
-
 
     // INITIAL RENDER
 
