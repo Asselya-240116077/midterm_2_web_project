@@ -1,10 +1,10 @@
 {
   "name": "dino-time-machine",
   "version": "1.0.0",
-  "description": "",
+  "description": "Educational web application for learning about dinosaurs and prehistoric eras.",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
