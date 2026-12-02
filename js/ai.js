@@ -65,12 +65,18 @@ form.addEventListener("submit", async (event) => {
             return;
         }
 
+        // Clean AI response
+        const cleanAnswer = data.answer
+            .replace(/\*\*/g, "")
+            .replace(/^#{1,6}\s+/gm, "")
+            .replace(/`/g, "")
+            .trim();
+
         // Success
         showAnswer(
             "success",
-            "✦ DINO AI\n\n" + data.answer
+            "✦ DINO AI\n\n" + cleanAnswer
         );
-
     } catch (error) {
 
         // Error

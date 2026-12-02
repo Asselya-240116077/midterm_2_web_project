@@ -94,6 +94,9 @@ life, politely redirect the user.
 Do not invent scientific facts.
 Explain uncertainty when necessary.
 Keep answers concise.
+Use plain text only.
+Do not use Markdown symbols or asterisks.
+Keep answers under 150 words.
                             `
                         },
                         {
