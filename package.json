@@ -1,0 +1,25 @@
+{
+  "name": "dino-time-machine",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Asselya-240116077/midterm_2_web_project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Asselya-240116077/midterm_2_web_project/issues"
+  },
+  "homepage": "https://github.com/Asselya-240116077/midterm_2_web_project#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
