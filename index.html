@@ -1,0 +1,1154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dino Time Machine</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="app.js" type="module"></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="#home" class="logo">
+                DINO / TIME MACHINE
+            </a>
+
+            <div class="nav-links">
+                <a href="#explorer">Explorer</a>
+                <a href="#time-machine">Time machine</a>
+                <a href="#museum">Museum</a>
+                <a href="#quiz">Mini quiz</a>
+            </div>
+
+            <a href="#expedition" class="nav-button">
+                Join the expedition ↗
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-inner">
+
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+                        A FIELD TRIP, 230 MILLION YEARS BACK
+                    </span>
+
+                    <p class="hero-intro">
+                        Big discoveries.<br>
+                        Bigger dinosaurs.
+                    </p>
+
+                    <h1>
+                        Dino Time<br>
+                        Machine
+                    </h1>
+
+                    <p class="hero-description">
+                        Meet extraordinary creatures. Travel through lost worlds.
+                        <br>
+                        Uncover the story of life before us.
+                    </p>
+
+                    <a href="#explorer" class="hero-button">
+                        Start time travel →
+                    </a>
+
+                    <p class="hero-note">
+                        Curiosity is all you need.
+                        No time machine license required.
+                    </p>
+
+                </div>
+
+                <aside class="featured-species">
+
+                    <span>
+                        MEET YOUR FIRST GIANT
+                    </span>
+
+                    <h2>
+                        Tyrannosaurus rex
+                    </h2>
+
+                </aside>
+
+                <div class="journey-bar">
+
+                    <strong>
+                        230M YEARS OF WONDER
+                    </strong>
+
+                    <span>12 remarkable species</span>
+
+                    <span>3 prehistoric periods</span>
+
+                    <span>1 extraordinary planet</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DINOSAUR EXPLORER -->
+
+        <section class="explorer" id="explorer">
+
+            <p class="section-label">
+                01 / DINOSAUR EXPLORER
+            </p>
+
+            <div class="explorer-heading">
+
+                <h2 class="section-title">
+                    Meet the original legends.
+                </h2>
+
+                <span class="explorer-count">
+                    12 SPECIES · ENDLESS DISCOVERIES
+                </span>
+
+            </div>
+
+            <p class="section-description">
+                Big teeth, long necks, extraordinary adaptations.
+                Find your prehistoric favorite.
+            </p>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-container">
+
+                <label class="sr-only" for="dino-search">
+                    Search a species
+                </label>
+
+                <input
+                    type="search"
+                    id="dino-search"
+                    placeholder="⌕  Search a species..."
+                >
+
+                <span>Explore by period</span>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="explorer-filters">
+
+                <div class="filter-group" id="period-filters">
+
+                    <button type="button"
+                        class="filter-btn active"
+                        data-period="all"
+                        aria-pressed="true">
+                        All periods
+                    </button>
+
+                    <button type="button"
+                        class="filter-btn"
+                        data-period="Triassic"
+                        aria-pressed="false">
+                        Triassic
+                    </button>
+
+                    <button type="button"
+                        class="filter-btn"
+                        data-period="Jurassic"
+                        aria-pressed="false">
+                        Jurassic
+                    </button>
+
+                    <button type="button"
+                        class="filter-btn"
+                        data-period="Cretaceous"
+                        aria-pressed="false">
+                        Cretaceous
+                    </button>
+
+                </div>
+
+                <div class="diet-filters">
+
+                    <span class="filter-label">
+                        DIET
+                    </span>
+
+                    <div class="filter-group" id="diet-filters">
+
+                        <button type="button"
+                            class="filter-btn active"
+                            data-diet="all"
+                            aria-pressed="true">
+                            All diets
+                        </button>
+
+                        <button type="button"
+                            class="filter-btn"
+                            data-diet="Herbivore"
+                            aria-pressed="false">
+                            Herbivore
+                        </button>
+
+                        <button type="button"
+                            class="filter-btn"
+                            data-diet="Carnivore"
+                            aria-pressed="false">
+                            Carnivore
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DINOSAUR CARDS -->
+
+            <div class="dinosaur-grid" id="dinosaur-grid"></div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state" id="empty-state" hidden>
+
+                <h3>No species found.</h3>
+
+                <p>
+                    Try a different name or change your filters.
+                </p>
+
+                <button type="button" id="reset-filters">
+                    Reset filters
+                </button>
+
+            </div>
+
+            <p class="explorer-note"
+                id="explorer-note"
+                aria-live="polite">
+
+                Showing 12 remarkable species.
+
+            </p>
+
+        </section>
+
+
+        <!-- DINOSAUR DETAILS MODAL -->
+
+        <dialog class="dino-modal"
+            id="dino-modal"
+            aria-labelledby="modal-name">
+
+            <button type="button"
+                class="modal-close"
+                id="modal-close"
+                aria-label="Close details">
+                ×
+            </button>
+
+            <p class="section-label" id="modal-number"></p>
+
+            <h2 id="modal-name"></h2>
+
+            <div class="modal-layout">
+
+                <img id="modal-image"
+                    src="assets/images/dinosaurs/trex.jpg"
+                    alt="Dinosaur reconstruction">
+
+                <div class="modal-information">
+
+                    <p class="modal-period" id="modal-period"></p>
+
+                    <div class="modal-facts">
+
+                        <div>
+                            <span>LENGTH</span>
+                            <h3 id="modal-length"></h3>
+                        </div>
+
+                        <div>
+                            <span>DIET</span>
+                            <h3 id="modal-diet"></h3>
+                        </div>
+
+                        <div>
+                            <span>CLASSIFICATION</span>
+                            <h3 id="modal-type"></h3>
+                        </div>
+
+                    </div>
+
+                    <p id="modal-description"></p>
+
+
+                    <!-- REST API INFORMATION -->
+
+                    <section class="api-section">
+
+                        <h3>Discover more</h3>
+
+                        <p id="api-status" role="status"></p>
+
+                        <p id="api-content"></p>
+
+                        <a
+                            id="api-source"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            hidden
+                        >
+                            Source: Wikipedia ↗
+                        </a>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- TIME MACHINE SECTION -->
+
+        <section class="time-machine" id="time-machine">
+
+            <div class="time-container">
+
+                <p class="section-label">
+                    02 / TIME MACHINE
+                </p>
+
+                <h2 class="section-title">
+                    Different worlds. One planet.
+                </h2>
+
+                <p class="section-description">
+                    Choose your destination.
+                    Witness 186 million years of evolution unfold.
+                </p>
+
+
+                <!-- ERA BUTTONS -->
+
+                <div class="era-tabs">
+
+                    <button type="button"
+                        class="era-tab"
+                        data-era="triassic"
+                        aria-pressed="false">
+
+                        <span>01 &nbsp; Triassic</span>
+                        <span>↗</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="era-tab active"
+                        data-era="jurassic"
+                        aria-pressed="true">
+
+                        <span>02 &nbsp; Jurassic</span>
+                        <span>↗</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="era-tab"
+                        data-era="cretaceous"
+                        aria-pressed="false">
+
+                        <span>03 &nbsp; Cretaceous</span>
+                        <span>↗</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- ERA CONTENT -->
+
+                <div class="era-layout">
+
+                    <div class="era-visual">
+
+                        <img
+                            id="era-image"
+                            src="assets/images/eras/jurassic.jpg"
+                            alt="Jurassic prehistoric landscape"
+                        >
+
+                        <span id="era-date" class="era-date">
+                            201–145 million years ago
+                        </span>
+
+                    </div>
+
+                    <div class="era-information" aria-live="polite">
+
+                        <h3 id="era-title">
+                            Jurassic period
+                        </h3>
+
+                        <p id="era-subtitle"></p>
+
+                        <div class="era-facts">
+
+                            <div>
+                                <h4>CLIMATE</h4>
+                                <p id="era-climate"></p>
+                            </div>
+
+                            <div>
+                                <h4>PLANT LIFE</h4>
+                                <p id="era-plants"></p>
+                            </div>
+
+                            <div>
+                                <h4>GEOGRAPHY</h4>
+                                <p id="era-geography"></p>
+                            </div>
+
+                            <div>
+                                <h4>KEY EVENT</h4>
+                                <p id="era-event"></p>
+                            </div>
+
+                            <div class="era-species">
+                                <h4>ICONIC SPECIES</h4>
+                                <p id="era-species"></p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="era-note">
+                    Dates are approximate and measured
+                    in millions of years ago.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIRTUAL MUSEUM -->
+
+        
+<!-- VIRTUAL MUSEUM -->
+
+<section class="museum" id="museum">
+
+    <div class="museum-container">
+
+        <p class="section-label">
+            03 / VIRTUAL MUSEUM
+        </p>
+
+        <h2 class="section-title">
+            Small clues. Colossal stories.
+        </h2>
+
+        <p class="section-description">
+            Step closer to the evidence.
+            Every fossil has something to tell us.
+        </p>
+
+        <div class="museum-heading">
+            <span>08 EXHIBITS / ENDLESS CURIOSITY</span>
+        </div>
+
+        <div class="museum-grid" id="museum-grid"></div>
+
+        <p class="museum-note">
+            Exhibits are educational reconstructions.
+            Images are illustrative and not to scale.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MUSEUM EXHIBIT DETAILS -->
+
+<dialog class="dino-modal museum-modal"
+    id="museum-modal"
+    aria-labelledby="museum-modal-title">
+
+    <button
+        type="button"
+        class="modal-close"
+        id="museum-modal-close"
+        aria-label="Close exhibit">
+
+        ×
+
+    </button>
+
+    <p class="section-label" id="museum-modal-number"></p>
+
+    <h2 id="museum-modal-title"></h2>
+
+    <div class="museum-modal-layout">
+
+        <div>
+
+            <img
+                id="museum-modal-image"
+                src="assets/images/museum/skull.jpg"
+                alt="Museum fossil exhibit"
+            >
+
+            <p class="museum-image-caption">
+                EDUCATIONAL EXHIBIT
+            </p>
+
+        </div>
+
+        <div class="museum-modal-info">
+
+            <p id="museum-modal-period"></p>
+
+            <div class="museum-modal-facts">
+
+                <div>
+                    <span>SPECIMEN</span>
+                    <h3 id="museum-modal-type"></h3>
+                </div>
+
+                <div>
+                    <span>DISCOVERY REGION</span>
+                    <h3 id="museum-modal-location"></h3>
+                </div>
+
+            </div>
+
+            <h3>Behind the discovery</h3>
+
+            <p id="museum-modal-description"></p>
+
+            <div class="museum-fact-box">
+
+                <span>DID YOU KNOW?</span>
+
+                <p id="museum-modal-fact"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+
+        <!-- MINI QUIZ -->
+
+       
+<!-- MINI QUIIZ SECTION -->
+
+<section class="quiz-section" id="quiz">
+
+    <div class="quiz-container">
+
+        <div class="quiz-introduction">
+
+            <p class="section-label">
+                04 / MINI QUIZ
+            </p>
+
+            <h2 class="section-title">
+                Think like a paleontologist.
+            </h2>
+
+            <p class="quiz-description">
+                You've explored the worlds and met the giants.
+                Now put your discoveries to the test.
+            </p>
+
+            <p class="quiz-info">
+                5 QUESTIONS / 4 ANSWER OPTIONS
+            </p>
+
+            <p class="quiz-note">
+                Every answer brings you closer to the prehistoric world.
+            </p>
+
+            <div class="quiz-reward-info">
+
+                <span>EXCLUSIVE REWARD</span>
+
+                <h3>Earn your museum ticket.</h3>
+
+                <p>
+                    Score 5/5 on your first attempt to unlock
+                    a free virtual museum ticket.
+                </p>
+
+                <p>
+                    You can retake the quiz as many times as
+                    you like, but only your first attempt
+                    counts toward the reward.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUIZ CARD -->
+
+        <div class="quiz-card">
+
+            <div class="quiz-card-header">
+
+                <span>FIELD KNOWLEDGE CHECK</span>
+
+                <span id="quiz-counter">00 / 05</span>
+
+            </div>
+
+            <div class="quiz-progress">
+
+                <div id="quiz-progress-bar"></div>
+
+            </div>
+
+
+            <!-- DYNAMIC QUIZ CONTENT -->
+
+            <div id="quiz-content"></div>
+
+            <p id="quiz-storage-warning"
+                role="status" hidden>
+                Your browser cannot save progress.
+                Your attempt may be lost after refreshing.
+            </p>
+
+
+            <!-- MUSEUM TICKET -->
+
+            <div class="museum-ticket"
+                id="museum-ticket" hidden>
+
+                <div class="ticket-header">
+
+                    <span>DINO / TIME MACHINE</span>
+
+                    <span>★</span>
+
+                </div>
+
+                <p class="ticket-label">
+                    EXCLUSIVE EXPLORER REWARD
+                </p>
+
+                <h3>Free Museum Ticket</h3>
+
+                <p>Congratulations, paleontologist!</p>
+
+                <div class="ticket-details">
+
+                    <div>
+                        <span>SCORE</span>
+                        <strong>5/5</strong>
+                    </div>
+
+                    <div>
+                        <span>ATTEMPT</span>
+                        <strong>01</strong>
+                    </div>
+
+                    <div>
+                        <span>ADMISSION</span>
+                        <strong>FREE</strong>
+                    </div>
+
+                </div>
+
+                <div class="ticket-id">
+
+                    <span>TICKET ID</span>
+
+                    <strong id="ticket-number"></strong>
+
+                </div>
+
+                <button type="button"
+                    id="download-ticket">
+
+                    Download your ticket ↓
+
+                </button>
+
+                <p class="ticket-footer">
+                    Educational virtual museum pass.
+                    Not valid for physical museum admission.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- JOIN THE EXPEDITION -->
+
+<!-- JOIN THE EXPEDITION -->
+
+<section class="expedition" id="expedition">
+
+    <div class="expedition-container">
+
+        <div class="expedition-intro">
+
+            <p class="section-label">
+                05 / JOIN THE EXPEDITION
+            </p>
+
+            <h2 class="section-title">
+                Stay curious.<br>
+                Join the expedition.
+            </h2>
+
+            <p class="expedition-description">
+                For the explorers, the question-askers,
+                and the next generation of paleontologists.
+            </p>
+
+            <div class="expedition-benefits">
+
+                <div>
+                    <span>01</span>
+                    <p>Discover new prehistoric worlds</p>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <p>Build your natural history knowledge</p>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <p>Keep your sense of wonder alive</p>
+                </div>
+
+            </div>
+
+            <div class="privacy-note">
+
+                <h3>A NOTE ON YOUR PRIVACY</h3>
+
+                <p>
+                    This is an educational experience.
+                    Your information is validated in your browser
+                    and is not sent to a server.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPEDITION FORM -->
+
+        <div class="expedition-card">
+
+            <h3>Your adventure starts here.</h3>
+
+            <form id="expedition-form" novalidate>
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="full-name">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="fullName"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        maxlength="80"
+                        aria-describedby="name-error"
+                        required
+                    >
+
+                    <span class="form-error"
+                        id="name-error"></span>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        aria-describedby="email-error"
+                        required
+                    >
+
+                    <span class="form-error"
+                        id="email-error"></span>
+
+                </div>
+
+
+                <!-- AGE AND FAVORITE ERA -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <select
+                            id="age"
+                            name="age"
+                            aria-describedby="age-error"
+                            required
+                        >
+
+                            <option value="">
+                                Select age
+                            </option>
+
+                            <option value="under13">
+                                Under 13
+                            </option>
+
+                            <option value="13-17">
+                                13–17
+                            </option>
+
+                            <option value="18-25">
+                                18–25
+                            </option>
+
+                            <option value="26-35">
+                                26–35
+                            </option>
+
+                            <option value="36plus">
+                                36+
+                            </option>
+
+                        </select>
+
+                        <span class="form-error"
+                            id="age-error"></span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="favorite-era">
+                            Favorite era
+                        </label>
+
+                        <select
+                            id="favorite-era"
+                            name="favoriteEra"
+                            aria-describedby="era-error"
+                            required
+                        >
+
+                            <option value="">
+                                Choose an era
+                            </option>
+
+                            <option value="Triassic">
+                                Triassic
+                            </option>
+
+                            <option value="Jurassic">
+                                Jurassic
+                            </option>
+
+                            <option value="Cretaceous">
+                                Cretaceous
+                            </option>
+
+                        </select>
+
+                        <span class="form-error"
+                            id="era-error"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FAVORITE PREHISTORIC CREATURE -->
+
+                <div class="form-group">
+
+                    <label for="favorite-dinosaur">
+                        Favorite prehistoric creature
+                    </label>
+
+                    <select
+                        id="favorite-dinosaur"
+                        name="favoriteDinosaur"
+                        aria-describedby="dinosaur-error"
+                        required
+                    >
+
+                        <option value="">
+                            Choose a creature
+                        </option>
+
+                    </select>
+
+                    <span class="form-error"
+                        id="dinosaur-error"></span>
+
+                </div>
+
+
+                <!-- AGREEMENT -->
+
+                <div class="agreement-group">
+
+                    <div class="agreement-row">
+
+                        <input
+                            type="checkbox"
+                            id="agreement"
+                            name="agreement"
+                            aria-describedby="agreement-error"
+                            required
+                        >
+
+                        <label for="agreement">
+                            I agree to participate in this
+                            educational experience.
+                        </label>
+
+                    </div>
+
+                    <span class="form-error"
+                        id="agreement-error"></span>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit"
+                    class="expedition-button">
+
+                    Join the expedition →
+
+                </button>
+
+
+                <div class="form-bottom">
+
+                    <span>FIELDS ARE REQUIRED</span>
+
+                    <span>YOUR CURIOSITY IS WELCOME</span>
+
+                </div>
+
+
+                <!-- SUCCESS MESSAGE -->
+
+                <div class="form-success"
+                    id="form-success"
+                    role="status"
+                    hidden>
+
+                    <span>✓ EXPEDITION CONFIRMED</span>
+
+                    <h3 id="success-title"></h3>
+
+                    <p id="success-message"></p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="footer-logo">
+                    DINO / TIME MACHINE
+                </a>
+
+                <h3>A little wonder goes a long way.</h3>
+
+                <p>
+                    An educational journey through the
+                    prehistoric world. Designed for curious
+                    minds and future explorers.
+                </p>
+
+                <a href="#home" class="back-to-top">
+                    BACK TO THE BEGINNING ↑
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>THE PROJECT</h4>
+
+                <a href="#explorer">
+                    Dinosaur Explorer
+                </a>
+
+                <a href="#time-machine">
+                    Prehistoric Periods
+                </a>
+
+                <a href="#museum">
+                    Virtual Museum
+                </a>
+
+                <a href="#quiz">
+                    Mini Quiz
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>KNOWLEDGE & SOURCES</h4>
+
+                <a href="https://en.wikipedia.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Wikipedia
+
+                </a>
+
+                <a href="#expedition">
+                    Join the expedition
+                </a>
+
+                <p>
+                    SDU University
+                </p>
+
+                <p>
+                    PED 379 — Web Programming
+                </p>
+
+                <p>
+                    Midterm 2 Project
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Dino Time Machine.
+                Educational student project.
+            </p>
+
+            <p>
+                Prehistoric reconstructions are illustrative.
+                Scientific estimates may change with new discoveries.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+</body>
+
+</html>
