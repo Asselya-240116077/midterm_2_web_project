@@ -2799,3 +2799,81 @@ body:has(.dino-modal[open]) {
     }
 
 }
+/* Dino AI */
+
+#dino-ai-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 850px;
+}
+
+#ai-question {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 24px;
+    border: 1px solid #183d32;
+    border-radius: 30px;
+    background: #fffdf7;
+    color: #183d32;
+    font: inherit;
+    font-size: 14px;
+}
+
+#ai-submit {
+    height: 48px;
+    padding: 0 26px;
+    border: none;
+    border-radius: 30px;
+    background: #183d32;
+    color: #fffdf7;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#ai-submit:hover {
+    background: #315c4b;
+}
+
+#ai-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#ai-answer {
+    margin-top: 20px;
+    padding: 24px;
+    background: #e7ebdd;
+    border: 1px solid #cbd4c0;
+    border-radius: 18px;
+    color: #183d32;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#ai-answer[hidden] {
+    display: none;
+}
+
+#ai-answer[data-state="error"] {
+    color: #a12b24;
+}
+
+@media (max-width: 600px) {
+
+    #dino-ai-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #ai-question,
+    #ai-submit {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

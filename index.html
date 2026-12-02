@@ -144,24 +144,32 @@
                 Find your prehistoric favorite.
             </p>
 
-
             <!-- SEARCH -->
 
             <div class="search-container">
 
-                <label class="sr-only" for="dino-search">
-                    Search a species
-                </label>
+                <input type="hidden" id="dino-search" value="">
 
-                <input
-                    type="search"
-                    id="dino-search"
-                    placeholder="⌕  Search a species..."
-                >
+                <form id="dino-ai-form" novalidate>
 
-                <span>Explore by period</span>
+                    <input
+                        type="text"
+                        id="ai-question"
+                        placeholder="✦ Ask AI anything about dinosaurs..."
+                        aria-label="Ask AI about dinosaurs"
+                        maxlength="500"
+                        required
+                    >
+
+                    <button type="submit" id="ai-submit">
+                        Ask AI ↗
+                    </button>
+
+                </form>
 
             </div>
+
+<div id="ai-answer" role="status" aria-live="polite" hidden></div>
 
 
             <!-- FILTERS -->
@@ -473,9 +481,6 @@
 
         <!-- VIRTUAL MUSEUM -->
 
-        
-<!-- VIRTUAL MUSEUM -->
-
 <section class="museum" id="museum">
 
     <div class="museum-container">
@@ -580,11 +585,6 @@
     </div>
 
 </dialog>
-
-
-
-        <!-- MINI QUIZ -->
-
        
 <!-- MINI QUIIZ SECTION -->
 
@@ -735,10 +735,6 @@
 
 </section>
 
-
-
-        <!-- JOIN THE EXPEDITION -->
-
 <!-- JOIN THE EXPEDITION -->
 
 <section class="expedition" id="expedition">
@@ -827,7 +823,6 @@
 
                 </div>
 
-
                 <!-- EMAIL -->
 
                 <div class="form-group">
@@ -850,7 +845,6 @@
                         id="email-error"></span>
 
                 </div>
-
 
                 <!-- AGE AND FAVORITE ERA -->
 
@@ -939,7 +933,6 @@
 
                 </div>
 
-
                 <!-- FAVORITE PREHISTORIC CREATURE -->
 
                 <div class="form-group">
@@ -965,7 +958,6 @@
                         id="dinosaur-error"></span>
 
                 </div>
-
 
                 <!-- AGREEMENT -->
 
@@ -993,7 +985,6 @@
 
                 </div>
 
-
                 <!-- SUBMIT BUTTON -->
 
                 <button type="submit"
@@ -1011,7 +1002,6 @@
                     <span>YOUR CURIOSITY IS WELCOME</span>
 
                 </div>
-
 
                 <!-- SUCCESS MESSAGE -->
 
@@ -1040,10 +1030,6 @@
 
     </main>
 
-
-    <!-- FOOTER -->
-
-    
 <!-- FOOTER -->
 
 <footer class="site-footer">
@@ -1147,7 +1133,7 @@
 
 </footer>
 
-
+<script type="module" src="js/ai.js"></script>
 
 </body>
 
